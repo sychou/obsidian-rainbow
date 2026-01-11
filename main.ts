@@ -34,58 +34,65 @@ export default class RainbowCSVPlugin extends Plugin {
 	}
 
 	private colorizeCSV(source: string): string {
-		const colors = [
-			'#e74c3c', // Red
-			'#f39c12', // Orange  
-			'#f1c40f', // Yellow
-			'#27ae60', // Green
-			'#3498db', // Blue
-			'#9b59b6', // Purple
-			'#e91e63', // Pink
-			'#1abc9c', // Teal
-			'#34495e', // Dark Blue Grey
-			'#95a5a6', // Blue Grey
-			'#d35400', // Dark Orange
-			'#8e44ad', // Dark Purple
-			'#16a085', // Dark Teal
-			'#c0392b', // Dark Red
-			'#2980b9'  // Strong Blue
-		];
+		const MAX_ROWS = 1000;
+		const lines = source.split('\n').filter(line => line.trim());
 
-		const lines = source.split('\n');
-		const divs: string[] = [];
+		if (lines.length === 0) return '';
 
-		// Add header div (without copy button since Obsidian adds edit button)
-		divs.push(`<div class="HyperMD-codeblock HyperMD-codeblock-begin HyperMD-codeblock-begin-bg HyperMD-codeblock-bg cm-line" dir="ltr"><img class="cm-widgetBuffer" aria-hidden="true"><span contenteditable="false"></span><img class="cm-widgetBuffer" aria-hidden="true"></div>`);
+		// Detect delimiter from first line
+		const delimiter = this.detectDelimiter(lines[0]);
 
-		for (const line of lines) {
-			if (line.trim() === '') {
-				continue;
-			}
+		const output: string[] = ['<div class="csv-container">'];
 
-			// Simple CSV parsing - split by comma
-			const cells = line.split(',');
-			const coloredCells: string[] = [];
-
-			for (let i = 0; i < cells.length; i++) {
-				const cell = cells[i].trim();
-				const color = colors[i % colors.length];
-				coloredCells.push(`<span style="color: ${color};">${this.escapeHtml(cell)}</span>`);
-			}
-
-			divs.push(`<div class="HyperMD-codeblock HyperMD-codeblock-bg cm-line" dir="ltr"><span class="cm-hmd-codeblock" spellcheck="false">${coloredCells.join(', ')}</span></div>`);
+		// Warn about large files
+		const rowCount = Math.min(lines.length, MAX_ROWS);
+		if (lines.length > MAX_ROWS) {
+			output.push(`<div class="csv-warning">⚠️ Large file: showing first ${MAX_ROWS} rows of ${lines.length}</div>`);
 		}
 
-		// Add footer div
-		divs.push(`<div class="HyperMD-codeblock HyperMD-codeblock-bg HyperMD-codeblock-end HyperMD-codeblock-end-bg cm-line" dir="ltr"><img class="cm-widgetBuffer" aria-hidden="true"><span contenteditable="false"></span><img class="cm-widgetBuffer" aria-hidden="true"></div>`);
+		// Process rows efficiently
+		for (let r = 0; r < rowCount; r++) {
+			const cells = lines[r].split(delimiter);
+			output.push('<div class="csv-row">');
 
-		return divs.join('');
+			for (let c = 0; c < cells.length; c++) {
+				const cell = this.escapeHtml(cells[c]);
+				output.push(`<span class="csv-col-${c % 15}">${cell}</span>`);
+				if (c < cells.length - 1) {
+					output.push(`<span class="csv-delimiter">${delimiter === '\t' ? '    ' : delimiter}</span>`);
+				}
+			}
+
+			output.push('</div>');
+		}
+
+		output.push('</div>');
+		return output.join('');
+	}
+
+	private detectDelimiter(firstLine: string): string {
+		const delimiters = [',', '\t', ';', '|'];
+		let maxCount = 0;
+		let bestDelimiter = ',';
+
+		for (const delim of delimiters) {
+			const count = firstLine.split(delim).length - 1;
+			if (count > maxCount) {
+				maxCount = count;
+				bestDelimiter = delim;
+			}
+		}
+
+		return maxCount > 0 ? bestDelimiter : ',';
 	}
 
 	private escapeHtml(text: string): string {
-		const div = document.createElement('div');
-		div.textContent = text;
-		return div.innerHTML;
+		return text
+			.replace(/&/g, '&amp;')
+			.replace(/</g, '&lt;')
+			.replace(/>/g, '&gt;')
+			.replace(/"/g, '&quot;')
+			.replace(/'/g, '&#039;');
 	}
 
 	async loadSettings() {

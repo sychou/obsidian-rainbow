@@ -1,1 +1,58 @@
-/* Rainbow CSV Plugin - No CSS needed, colors applied inline */
+/* Rainbow CSV Plugin Styles */
+
+.csv-container {
+	font-family: var(--font-monospace);
+	white-space: pre;
+	line-height: 1.5;
+}
+
+.csv-row {
+	margin: 0;
+}
+
+.csv-warning {
+	background-color: var(--background-modifier-warning);
+	color: var(--text-warning);
+	padding: 8px 12px;
+	margin-bottom: 8px;
+	border-radius: 4px;
+	font-size: 0.9em;
+}
+
+.csv-delimiter {
+	opacity: 0.5;
+}
+
+/* Light Theme Colors */
+.theme-light .csv-col-0 { color: #e74c3c; } /* Red */
+.theme-light .csv-col-1 { color: #f39c12; } /* Orange */
+.theme-light .csv-col-2 { color: #f1c40f; } /* Yellow */
+.theme-light .csv-col-3 { color: #27ae60; } /* Green */
+.theme-light .csv-col-4 { color: #3498db; } /* Blue */
+.theme-light .csv-col-5 { color: #9b59b6; } /* Purple */
+.theme-light .csv-col-6 { color: #e91e63; } /* Pink */
+.theme-light .csv-col-7 { color: #1abc9c; } /* Teal */
+.theme-light .csv-col-8 { color: #34495e; } /* Dark Blue Grey */
+.theme-light .csv-col-9 { color: #95a5a6; } /* Blue Grey */
+.theme-light .csv-col-10 { color: #d35400; } /* Dark Orange */
+.theme-light .csv-col-11 { color: #8e44ad; } /* Dark Purple */
+.theme-light .csv-col-12 { color: #16a085; } /* Dark Teal */
+.theme-light .csv-col-13 { color: #c0392b; } /* Dark Red */
+.theme-light .csv-col-14 { color: #2980b9; } /* Strong Blue */
+
+/* Dark Theme Colors (slightly brighter for better contrast) */
+.theme-dark .csv-col-0 { color: #ff6b6b; } /* Bright Red */
+.theme-dark .csv-col-1 { color: #ffa502; } /* Bright Orange */
+.theme-dark .csv-col-2 { color: #f1c40f; } /* Yellow */
+.theme-dark .csv-col-3 { color: #2ecc71; } /* Bright Green */
+.theme-dark .csv-col-4 { color: #3498db; } /* Blue */
+.theme-dark .csv-col-5 { color: #bb86fc; } /* Bright Purple */
+.theme-dark .csv-col-6 { color: #ff6b9d; } /* Bright Pink */
+.theme-dark .csv-col-7 { color: #26de81; } /* Bright Teal */
+.theme-dark .csv-col-8 { color: #7f8c8d; } /* Grey */
+.theme-dark .csv-col-9 { color: #bdc3c7; } /* Light Grey */
+.theme-dark .csv-col-10 { color: #fd7272; } /* Coral */
+.theme-dark .csv-col-11 { color: #a55eea; } /* Bright Purple */
+.theme-dark .csv-col-12 { color: #20e3b2; } /* Aqua */
+.theme-dark .csv-col-13 { color: #fc5c65; } /* Red Pink */
+.theme-dark .csv-col-14 { color: #45aaf2; } /* Sky Blue */
